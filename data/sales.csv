@@ -1,0 +1,12 @@
+
+Order_ID,Date,Product,Category,Region,Quantity,Unit_Price,Unit_Cost
+1001,2026-01-05,Laptop,Electronics,London,2,800,550
+1002,2026-01-08,Mouse,Accessories,Bristol,5,25,10
+1003,2026-01-12,Monitor,Electronics,Manchester,3,200,130
+1004,2026-02-03,Keyboard,Accessories,London,4,50,25
+1005,2026-02-09,Desk,Furniture,Birmingham,2,300,180
+1006,2026-02-15,Headphones,Accessories,Bristol,6,60,30
+1007,2026-03-02,Laptop,Electronics,London,3,800,550
+1008,2026-03-10,Chair,Furniture,Manchester,5,150,90
+1009,2026-03-18,Monitor,Electronics,Birmingham,4,200,130
+1010,2026-03-25,Mouse,Accessories,London,10,25,10
