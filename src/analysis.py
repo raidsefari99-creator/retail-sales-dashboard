@@ -31,7 +31,32 @@ print("\nTransactions above £500:")
 print(Revenue_calc500)
 
 
-print(df["Revenue"].sum())
-print(df["Revenue"].mean())
-print(df["Revenue"].max())
-print(df["Revenue"].min())
+product_revenue = df.groupby("Product")["Revenue"].sum()
+print("\nRevenue by product:")
+print(product_revenue)
+
+Category_profit = df.groupby("Category")["Profit"].sum()
+print("\nProfit by category:")
+print(Category_profit)
+
+product_quantity = df.groupby("Product")[
+    "Quantity"
+].sum()
+print("\nQuantity sold by product:")
+print(product_quantity)
+
+region_revenue = df.groupby("Region")["Revenue"].sum()
+print("\nRevenue by region:")
+print(region_revenue)
+
+Category_summary = df.groupby("Category").agg({
+    "Revenue": "sum",
+    "Profit": "sum",
+    "Quantity": "sum",
+    
+})
+
+
+Category_summary = Category_summary.reset_index()
+print("\nCategory performance summary:")
+print(Category_summary)
