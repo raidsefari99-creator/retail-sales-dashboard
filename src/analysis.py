@@ -30,20 +30,24 @@ print(london_sales)
 print("\nTransactions above £500:")
 print(Revenue_calc500)
 
+product_performance = df.groupby("Product")[
+    ["Revenue", "Profit", "Quantity"]].sum().reset_index()
+print("\nproduct performance:")
+print(product_performance)
 
-product_revenue = df.groupby("Product")["Revenue"].sum()
-print("\nRevenue by product:")
-print(product_revenue)
+# product_revenue = df.groupby("Product")["Revenue"].sum()
+# print("\nRevenue by product:")
+# print(product_revenue)
 
 Category_profit = df.groupby("Category")["Profit"].sum()
 print("\nProfit by category:")
 print(Category_profit)
 
-product_quantity = df.groupby("Product")[
-    "Quantity"
-].sum()
-print("\nQuantity sold by product:")
-print(product_quantity)
+# product_quantity = df.groupby("Product")[
+#     "Quantity"
+# ].sum()
+# print("\nQuantity sold by product:")
+# print(product_quantity)
 
 region_revenue = df.groupby("Region")["Revenue"].sum()
 print("\nRevenue by region:")
@@ -60,3 +64,61 @@ Category_summary = df.groupby("Category").agg({
 Category_summary = Category_summary.reset_index()
 print("\nCategory performance summary:")
 print(Category_summary)
+
+
+# Sort products by revenue
+product_performance = product_performance.sort_values(
+    by="Revenue",
+    ascending=False
+)
+
+print("\nProducts sorted by revenue:")
+print(product_performance)
+
+# Top three products by profit
+top_products = product_performance.nlargest(3, "Profit")
+
+print("\nTop 3 products by profit:")
+print(top_products)
+
+# Bottom two products by revenue
+low_products = product_performance.nsmallest(2, "Revenue")
+
+print("\nBottom 2 products by revenue:")
+print(low_products)
+
+# Best-selling product
+highest_index = product_performance["Quantity"].idxmax()
+
+best_selling_product = product_performance.loc[
+    highest_index, "Product"
+]
+
+highest_quantity = product_performance.loc[
+    highest_index, "Quantity"
+]
+
+print(f"\nBest-selling product: {best_selling_product}")
+print(f"Units sold: {highest_quantity}")
+
+# Sort categories by profit
+Category_summaryategory_summary = Category_summary.sort_values(
+    by="Profit",
+    ascending=False
+)
+
+print("\nCategories sorted by profit:")
+print(Category_summary)
+
+# Rank products by revenue
+product_performance["Revenue_Rank"] = (
+    product_performance["Revenue"].rank(
+        ascending=False,
+        method="dense"
+    ).astype(int)
+)
+
+print("\nProduct revenue rankings:")
+print(product_performance)
+
+
