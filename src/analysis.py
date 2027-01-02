@@ -1,7 +1,7 @@
 import pandas as pd
 
 df = pd.read_csv(
-    "data/sales_cleaned.csv",
+    "data/sales_large.csv",
     parse_dates=["Date"]
 )
 
