@@ -1,11 +1,63 @@
 import pandas as pd
 
-df = pd.read_csv("data/sales.csv")
+df = pd.read_csv(
+    "data/sales_cleaned.csv",
+    parse_dates=["Date"]
+)
 
+# Calculate financial metrics for each transaction
 df["Revenue"] = df["Unit_Price"] * df["Quantity"]
 df["Total_Cost"] = df["Unit_Cost"] * df["Quantity"]
 df["Profit"] = df["Revenue"] - df["Total_Cost"]
-df["Profit_Margin"] = (df["Profit"] / df["Revenue"])*100
+df["Profit_Margin"] = (
+    df["Profit"] / df["Revenue"]
+) * 100
+
+df["Year"] = df["Date"].dt.year
+df["Month"] = df["Date"].dt.month
+df["Month_Name"] = df["Date"].dt.month_name()
+df["Year_Month"] = df["Date"].dt.to_period("M")
+
+# Aggregate monthly business performance
+monthly_performance = df.groupby("Year_Month")[
+    ["Revenue", "Profit", "Quantity"]].sum().reset_index()
+
+# Sort chronologically before calculating growth
+monthly_performance = monthly_performance.sort_values(
+    by="Year_Month",
+)
+
+# Calculating month-over-month revenue growth
+monthly_performance["Revenue_Growth"] = (
+    monthly_performance["Revenue"].pct_change() * 100
+).round(2)
+
+# Calculating month-over-month profit growth
+monthly_performance["Profit_Growth"] = (
+    monthly_performance["Profit"].pct_change() * 100
+).round(2)
+
+# Display monthly performance and growth
+print("\nMonthly performance:")
+print(monthly_performance)
+
+# Identify the highest-revenue month
+highest_index = monthly_performance["Revenue"].idxmax()
+
+highest_month = monthly_performance.loc[
+    highest_index, "Year_Month"
+]
+
+highest_revenue = monthly_performance.loc[
+    highest_index, "Revenue"
+]
+print(f"\nBest-performing month: {highest_month}")
+print(f"Highest monthly revenue: £{highest_revenue}")
+
+march_sales = df[df["Year_Month"] == "2026-03"]
+print("\nMarch 2026 sales:")
+print(march_sales)
+
 
 total_revenue = df["Revenue"].sum()
 total_cost = df["Total_Cost"].sum()
@@ -102,7 +154,7 @@ print(f"\nBest-selling product: {best_selling_product}")
 print(f"Units sold: {highest_quantity}")
 
 # Sort categories by profit
-Category_summaryategory_summary = Category_summary.sort_values(
+Category_summary = Category_summary.sort_values(
     by="Profit",
     ascending=False
 )
